@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunset Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   SUNSET DESIGN SYSTEM
+   Sampled from: Sunset app reference (scarlet, orange, lavender)
+   Version: 1.1 — Bebas Neue replaces Playfair Display
+   ============================================================ */
+
+:root {
+
+  /* ── BRAND COLORS ─────────────────────────────────────────── */
+  --color-scarlet:        #C94F2C;
+  --color-scarlet-light:  #F0C4B4;
+  --color-scarlet-dark:   #8B3018;
+
+  --color-orange:         #E8855A;
+  --color-orange-light:   #F5D0BE;
+  --color-orange-dark:    #A84E28;
+
+  --color-peach:          #E8A882;
+  --color-peach-light:    #F7E2D4;
+  --color-peach-dark:     #B06840;
+
+  --color-lavender:       #C9A8C2;
+  --color-lavender-light: #EDE0EB;
+  --color-lavender-dark:  #7E5A78;
+
+  --color-sky:            #B8C3D8;
+  --color-sky-light:      #DDE4EF;
+  --color-sky-dark:       #5E7296;
+
+  /* ── NEUTRALS ─────────────────────────────────────────────── */
+  --color-ink:            #2A2520;
+  --color-ink-80:         rgba(42,37,32,0.80);
+  --color-ink-60:         rgba(42,37,32,0.60);
+  --color-ink-40:         rgba(42,37,32,0.40);
+  --color-ink-20:         rgba(42,37,32,0.20);
+  --color-ink-10:         rgba(42,37,32,0.10);
+
+  --color-dusk:           #8C8680;
+  --color-stone:          #C8C2B8;
+  --color-linen:          #EAE6E0;
+  --color-warmwhite:      #F4F1ED;
+  --color-white:          #FFFFFF;
+
+  /* ── SEMANTIC TOKENS ──────────────────────────────────────── */
+  --color-bg-primary:     var(--color-warmwhite);
+  --color-bg-secondary:   var(--color-linen);
+  --color-bg-tertiary:    var(--color-stone);
+
+  --color-text-primary:   var(--color-ink);
+  --color-text-secondary: var(--color-dusk);
+  --color-text-hint:      var(--color-stone);
+
+  --color-border-default: var(--color-stone);
+  --color-border-subtle:  rgba(42,37,32,0.12);
+
+  --color-accent-primary: var(--color-orange);
+  --color-accent-warm:    var(--color-scarlet);
+  --color-accent-cool:    var(--color-lavender);
+  --color-accent-neutral: var(--color-sky);
+
+  /* ── SKY GRADIENT ─────────────────────────────────────────── */
+  --gradient-sky:         linear-gradient(180deg, #B8C3D8 0%, #C9B8C8 25%, #D4A89A 50%, #E8855A 75%, #C94F2C 100%);
+  --gradient-warm:        linear-gradient(135deg, #E8855A 0%, #C94F2C 100%);
+  --gradient-cool:        linear-gradient(135deg, #B8C3D8 0%, #C9A8C2 100%);
+  --gradient-visibility:  linear-gradient(90deg, #E8D87A 0%, #B8C3D8 100%);
+  --gradient-sunset-bar:  linear-gradient(90deg, #C94F2C 0%, #E8855A 40%, #C9A8C2 80%, #B8C3D8 100%);
+
+  /* ── TYPOGRAPHY ───────────────────────────────────────────── */
+  --font-display:         'Bebas Neue', Impact, sans-serif;
+  --font-body:            'DM Sans', system-ui, sans-serif;
+  --font-mono:            'SF Mono', 'Fira Code', monospace;
+
+  --text-display:         400 56px/1.0 var(--font-display);
+  --text-h1:              400 36px/1.1 var(--font-display);
+  --text-h2:              500 22px/1.25 var(--font-body);
+  --text-h3:              500 17px/1.35 var(--font-body);
+  --text-body-lg:         400 16px/1.65 var(--font-body);
+  --text-body:            400 14px/1.65 var(--font-body);
+  --text-label:           500 11px/1.4 var(--font-body);
+  --text-caption:         400 12px/1.5 var(--font-body);
+
+  --tracking-label:       0.09em;
+  --tracking-wide:        0.06em;
+
+  /* ── SPACING ──────────────────────────────────────────────── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ── RADIUS ───────────────────────────────────────────────── */
+  --radius-sm:   4px;
+  --radius-md:   10px;
+  --radius-lg:   16px;
+  --radius-xl:   24px;
+  --radius-full: 999px;
+
+  /* ── SHADOWS ──────────────────────────────────────────────── */
+  --shadow-sm:  0 1px 3px rgba(42,37,32,0.08), 0 1px 2px rgba(42,37,32,0.06);
+  --shadow-md:  0 4px 12px rgba(42,37,32,0.10), 0 2px 4px rgba(42,37,32,0.06);
+  --shadow-lg:  0 12px 32px rgba(42,37,32,0.12), 0 4px 8px rgba(42,37,32,0.06);
+
+  /* ── MOTION ───────────────────────────────────────────────── */
+  --duration-fast:    180ms;
+  --duration-base:    320ms;
+  --duration-slow:    500ms;
+  --duration-reveal:  700ms;
+  --ease-out:         cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:      cubic-bezier(0.45, 0, 0.55, 1);
+  --ease-spring:      cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── BORDERS ──────────────────────────────────────────────── */
+  --border-default:   0.5px solid var(--color-border-default);
+  --border-subtle:    0.5px solid var(--color-border-subtle);
+  --border-accent:    1px solid var(--color-orange);
+}
+
+
+/* ============================================================
+   BASE RESET
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+body {
+  font: var(--text-body);
+  color: var(--color-text-primary);
+  background: var(--color-bg-primary);
+}
+
+
+/* ============================================================
+   TYPOGRAPHY UTILITIES
+   ============================================================ */
+.text-display  { font: var(--text-display); }
+.text-h1       { font: var(--text-h1); }
+.text-h2       { font: var(--text-h2); }
+.text-h3       { font: var(--text-h3); }
+.text-body-lg  { font: var(--text-body-lg); }
+.text-body     { font: var(--text-body); }
+.text-label    { font: var(--text-label); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.text-caption  { font: var(--text-caption); }
+
+.text-primary   { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-hint      { color: var(--color-text-hint); }
+.text-scarlet   { color: var(--color-scarlet); }
+.text-orange    { color: var(--color-orange); }
+.text-lavender  { color: var(--color-lavender-dark); }
+
+
+/* ============================================================
+   COLOR UTILITIES
+   ============================================================ */
+.bg-primary   { background: var(--color-bg-primary); }
+.bg-secondary { background: var(--color-bg-secondary); }
+.bg-scarlet   { background: var(--color-scarlet); }
+.bg-orange    { background: var(--color-orange); }
+.bg-peach     { background: var(--color-peach); }
+.bg-lavender  { background: var(--color-lavender); }
+.bg-sky       { background: var(--color-sky); }
+.bg-sky-gradient    { background: var(--gradient-sky); }
+.bg-warm-gradient   { background: var(--gradient-warm); }
+.bg-cool-gradient   { background: var(--gradient-cool); }
+
+
+/* ============================================================
+   LAYOUT UTILITIES
+   ============================================================ */
+.container   { max-width: 390px; margin: 0 auto; padding: 0 var(--space-6); }
+.stack       { display: flex; flex-direction: column; }
+.stack-2     { gap: var(--space-2); }
+.stack-3     { gap: var(--space-3); }
+.stack-4     { gap: var(--space-4); }
+.stack-6     { gap: var(--space-6); }
+.row         { display: flex; flex-direction: row; }
+.row-between { display: flex; justify-content: space-between; align-items: center; }
+.row-center  { display: flex; align-items: center; gap: var(--space-3); }
+.grid-2      { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.grid-3      { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-3); }
+
+
+/* ============================================================
+   CARD COMPONENTS
+   ============================================================ */
+.card {
+  background: var(--color-bg-primary);
+  border: var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+.card-surface {
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+.card-ghost {
+  border: var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+.card-accent {
+  background: var(--color-bg-primary);
+  border: 1px solid var(--color-orange);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+.card-sky {
+  background: var(--gradient-sky);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+
+/* ============================================================
+   STAT / METRIC CARD
+   ============================================================ */
+.stat-card {
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+.stat-label {
+  font: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-1);
+}
+.stat-value {
+  font: var(--text-display);
+  color: var(--color-text-primary);
+  line-height: 1;
+}
+.stat-unit {
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--color-text-secondary);
+}
+.stat-sub {
+  font: var(--text-caption);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-1);
+}
+
+
+/* ============================================================
+   PROGRESS / BAR COMPONENTS
+   ============================================================ */
+.progress-track {
+  height: 3px;
+  background: var(--color-linen);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-top: var(--space-3);
+}
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-orange);
+  transition: width var(--duration-slow) var(--ease-out);
+}
+.progress-fill--warm    { background: var(--gradient-warm); }
+.progress-fill--cool    { background: var(--gradient-cool); }
+.progress-fill--sunset  { background: var(--gradient-sunset-bar); }
+.progress-fill--visibility { background: var(--gradient-visibility); }
+
+.progress-bar-lg {
+  height: 28px;
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.progress-bar-lg .fill {
+  height: 100%;
+  background: var(--gradient-visibility);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  padding-left: var(--space-3);
+  transition: width var(--duration-slow) var(--ease-out);
+}
+.progress-bar-lg .fill span {
+  font: var(--text-label);
+  color: var(--color-ink);
+}
+
+.indicator-bar {
+  width: 3px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: var(--color-linen);
+  overflow: hidden;
+  position: relative;
+}
+.indicator-bar .fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--color-scarlet);
+  border-radius: var(--radius-full);
+  transition: height var(--duration-slow) var(--ease-out);
+}
+.indicator-bar--cool .fill { background: var(--color-sky); }
+
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full);
+  font: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  transition: all var(--duration-fast) var(--ease-out);
+  text-decoration: none;
+}
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: var(--color-ink);
+  color: var(--color-warmwhite);
+}
+.btn-primary:hover { background: var(--color-scarlet-dark); }
+
+.btn-accent {
+  background: var(--color-orange);
+  color: var(--color-white);
+}
+.btn-accent:hover { background: var(--color-scarlet); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-primary);
+  border: var(--border-default);
+}
+.btn-ghost:hover { background: var(--color-bg-secondary); }
+
+.btn-warm {
+  background: var(--gradient-warm);
+  color: var(--color-white);
+}
+
+.btn-sm {
+  padding: var(--space-2) var(--space-4);
+  font-size: 10px;
+}
+.btn-lg {
+  padding: var(--space-4) var(--space-8);
+  font-size: 12px;
+}
+.btn-full { width: 100%; }
+
+
+/* ============================================================
+   TAGS & BADGES
+   ============================================================ */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+.tag-default  { background: var(--color-bg-secondary); color: var(--color-text-secondary); border: var(--border-default); }
+.tag-warm     { background: var(--color-orange-light); color: var(--color-orange-dark); }
+.tag-scarlet  { background: var(--color-scarlet-light); color: var(--color-scarlet-dark); }
+.tag-lavender { background: var(--color-lavender-light); color: var(--color-lavender-dark); }
+.tag-sky      { background: var(--color-sky-light); color: var(--color-sky-dark); }
+.tag-peach    { background: var(--color-peach-light); color: var(--color-peach-dark); }
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+}
+.dot-scarlet  { background: var(--color-scarlet); }
+.dot-orange   { background: var(--color-orange); }
+.dot-lavender { background: var(--color-lavender); }
+.dot-sky      { background: var(--color-sky); }
+
+
+/* ============================================================
+   INPUTS
+   ============================================================ */
+.input {
+  width: 100%;
+  height: 44px;
+  background: var(--color-bg-secondary);
+  border: var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 0 var(--space-4);
+  font: var(--text-body);
+  color: var(--color-text-primary);
+  outline: none;
+  transition: border-color var(--duration-fast) var(--ease-out);
+  -webkit-appearance: none;
+}
+.input::placeholder { color: var(--color-text-hint); }
+.input:focus { border-color: var(--color-orange); box-shadow: 0 0 0 3px rgba(232,133,90,0.15); }
+
+.input-label {
+  font: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-2);
+  display: block;
+}
+.input-group { display: flex; flex-direction: column; gap: var(--space-2); }
+
+
+/* ============================================================
+   DIVIDERS
+   ============================================================ */
+.divider {
+  height: 0.5px;
+  background: var(--color-border-default);
+  border: none;
+  margin: var(--space-4) 0;
+}
+.divider-subtle {
+  height: 0.5px;
+  background: var(--color-border-subtle);
+  border: none;
+  margin: var(--space-4) 0;
+}
+
+
+/* ============================================================
+   COLOR DOTS ROW (shades of the day)
+   ============================================================ */
+.shades-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.shades-row .dot { width: 8px; height: 8px; }
+
+
+/* ============================================================
+   AVATAR / INITIALS
+   ============================================================ */
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: var(--text-label);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+.avatar-warm    { background: var(--color-orange-light); color: var(--color-orange-dark); }
+.avatar-cool    { background: var(--color-sky-light); color: var(--color-sky-dark); }
+.avatar-neutral { background: var(--color-bg-secondary); color: var(--color-text-secondary); }
+
+
+/* ============================================================
+   NAVIGATION BAR
+   ============================================================ */
+.nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-4) var(--space-6);
+  background: var(--color-bg-primary);
+  border-bottom: var(--border-subtle);
+}
+.nav-title {
+  font: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-primary);
+}
+
+
+/* ============================================================
+   SECTION HEADER PATTERN (from reference app)
+   ============================================================ */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: var(--space-4);
+}
+.section-head .label {
+  font: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+.section-head .date {
+  font: var(--text-caption);
+  color: var(--color-text-secondary);
+}
+
+
+/* ============================================================
+   DATA ROW (label + value + indicator)
+   ============================================================ */
+.data-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: var(--space-3) 0;
+  border-bottom: var(--border-subtle);
+}
+.data-row:last-child { border-bottom: none; }
+.data-row .col { display: flex; flex-direction: column; gap: 2px; }
+.data-row .col .label {
+  font: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+.data-row .col .value {
+  font: 400 22px/1 var(--font-display);
+  color: var(--color-text-primary);
+}
+
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+.rounded-sm   { border-radius: var(--radius-sm); }
+.rounded-md   { border-radius: var(--radius-md); }
+.rounded-lg   { border-radius: var(--radius-lg); }
+.rounded-full { border-radius: var(--radius-full); }
+
+.shadow-sm { box-shadow: var(--shadow-sm); }
+.shadow-md { box-shadow: var(--shadow-md); }
+.shadow-lg { box-shadow: var(--shadow-lg); }
+
+.p-4  { padding: var(--space-4); }
+.p-5  { padding: var(--space-5); }
+.p-6  { padding: var(--space-6); }
+.px-4 { padding-left: var(--space-4); padding-right: var(--space-4); }
+.py-3 { padding-top: var(--space-3); padding-bottom: var(--space-3); }
+
+.mt-2 { margin-top: var(--space-2); }
+.mt-3 { margin-top: var(--space-3); }
+.mt-4 { margin-top: var(--space-4); }
+.mt-6 { margin-top: var(--space-6); }
+.mb-2 { margin-bottom: var(--space-2); }
+.mb-4 { margin-bottom: var(--space-4); }
+
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+.flex   { display: flex; }
+.flex-1 { flex: 1; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.gap-2 { gap: var(--space-2); }
+.gap-3 { gap: var(--space-3); }
+.gap-4 { gap: var(--space-4); }
+
+.overflow-hidden { overflow: hidden; }
+.opacity-60 { opacity: 0.6; }
+
+
+/* ============================================================
+   MOTION UTILITIES
+   ============================================================ */
+.transition-fast    { transition: all var(--duration-fast) var(--ease-out); }
+.transition-base    { transition: all var(--duration-base) var(--ease-out); }
+.transition-slow    { transition: all var(--duration-slow) var(--ease-out); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.animate-fade-up   { animation: fadeUp var(--duration-reveal) var(--ease-out) both; }
+.animate-fade-in   { animation: fadeIn var(--duration-base) var(--ease-out) both; }
+.animate-scale-in  { animation: scaleIn var(--duration-slow) var(--ease-spring) both; }
+
+.delay-1 { animation-delay: 80ms; }
+.delay-2 { animation-delay: 160ms; }
+.delay-3 { animation-delay: 240ms; }
+.delay-4 { animation-delay: 320ms; }
+
+
+/* ============================================================
+   DARK MODE
+   ============================================================ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg-primary:     #1C1916;
+    --color-bg-secondary:   #252118;
+    --color-bg-tertiary:    #2E2A22;
+    --color-text-primary:   #F0EBE4;
+    --color-text-secondary: #9A9088;
+    --color-text-hint:      #5C5650;
+    --color-border-default: rgba(240,235,228,0.12);
+    --color-border-subtle:  rgba(240,235,228,0.06);
+    --color-stone:          rgba(240,235,228,0.12);
+    --color-linen:          rgba(240,235,228,0.06);
+  }
+}
+
+
+/* ============================================================
+   DESIGN SYSTEM PREVIEW PAGE STYLES
+   ============================================================ */
+.ds-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-8);
+}
+.ds-title {
+  font: var(--text-display);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-2);
+}
+.ds-sub {
+  font: var(--text-body-lg);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-12);
+}
+.ds-section {
+  margin-bottom: var(--space-12);
+}
+.ds-section-label {
+  font: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: var(--border-default);
+}
+.swatch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: var(--space-3);
+}
+.swatch {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: var(--border-default);
+}
+.swatch-color { height: 64px; }
+.swatch-info { padding: var(--space-2) var(--space-3); background: var(--color-bg-primary); }
+.swatch-name { font: var(--text-label); color: var(--color-text-primary); letter-spacing: 0; text-transform: none; font-size: 12px; }
+.swatch-hex  { font: var(--text-caption); color: var(--color-text-secondary); font-family: var(--font-mono); font-size: 11px; }
+</style>
+</head>
+<body>
+
+<div class="ds-page">
+
+  <!-- HEADER -->
+  <div style="margin-bottom: var(--space-12);">
+    <div style="display:flex; align-items:center; gap: var(--space-3); margin-bottom: var(--space-6);">
+      <div class="shades-row">
+        <div class="dot dot-scarlet" style="width:14px;height:14px;"></div>
+        <div class="dot dot-orange" style="width:14px;height:14px;"></div>
+        <div class="dot dot-lavender" style="width:14px;height:14px;"></div>
+      </div>
+      <span class="text-label text-secondary">Shades of scarlet, orange & lavender</span>
+    </div>
+    <h1 class="ds-title">Sunset<br>Design System</h1>
+    <p class="ds-sub">A warm, editorial mobile design system<br>sampled from the sunset reference app.</p>
+  </div>
+
+  <!-- COLORS -->
+  <div class="ds-section">
+    <div class="ds-section-label">Brand colors</div>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-color" style="background:#C94F2C;"></div><div class="swatch-info"><div class="swatch-name">Scarlet</div><div class="swatch-hex">#C94F2C</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#E8855A;"></div><div class="swatch-info"><div class="swatch-name">Orange</div><div class="swatch-hex">#E8855A</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#E8A882;"></div><div class="swatch-info"><div class="swatch-name">Peach</div><div class="swatch-hex">#E8A882</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#C9A8C2;"></div><div class="swatch-info"><div class="swatch-name">Lavender</div><div class="swatch-hex">#C9A8C2</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#B8C3D8;"></div><div class="swatch-info"><div class="swatch-name">Sky</div><div class="swatch-hex">#B8C3D8</div></div></div>
+    </div>
+    <div style="margin-top:var(--space-4);">
+      <div class="ds-section-label" style="margin-bottom:var(--space-3);">Neutrals</div>
+      <div class="swatch-grid">
+        <div class="swatch"><div class="swatch-color" style="background:#F4F1ED;"></div><div class="swatch-info"><div class="swatch-name">Warm white</div><div class="swatch-hex">#F4F1ED</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#EAE6E0;"></div><div class="swatch-info"><div class="swatch-name">Linen</div><div class="swatch-hex">#EAE6E0</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#C8C2B8;"></div><div class="swatch-info"><div class="swatch-name">Stone</div><div class="swatch-hex">#C8C2B8</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#8C8680;"></div><div class="swatch-info"><div class="swatch-name">Dusk</div><div class="swatch-hex">#8C8680</div></div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#2A2520;"></div><div class="swatch-info"><div class="swatch-name">Ink</div><div class="swatch-hex">#2A2520</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TYPOGRAPHY -->
+  <div class="ds-section">
+    <div class="ds-section-label">Typography</div>
+    <div class="card stack stack-6">
+      <div>
+        <div class="text-label text-secondary" style="margin-bottom:var(--space-2);">Display — Bebas Neue 400</div>
+        <div class="text-display">7:44 PM</div>
+      </div>
+      <hr class="divider-subtle">
+      <div>
+        <div class="text-label text-secondary" style="margin-bottom:var(--space-2);">H1 — Bebas Neue 400</div>
+        <div class="text-h1">Today's Sunset</div>
+      </div>
+      <hr class="divider-subtle">
+      <div>
+        <div class="text-label text-secondary" style="margin-bottom:var(--space-2);">H2 — DM Sans 500</div>
+        <div class="text-h2">Clear and sunny</div>
+      </div>
+      <hr class="divider-subtle">
+      <div>
+        <div class="text-label text-secondary" style="margin-bottom:var(--space-2);">Body — DM Sans 400</div>
+        <div class="text-body-lg">Distance left to destination · 0.3 mi away</div>
+      </div>
+      <hr class="divider-subtle">
+      <div>
+        <div class="text-label text-secondary" style="margin-bottom:var(--space-2);">Label — DM Sans 500 spaced caps</div>
+        <div class="text-label">Sunset conditions · Time to destination</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPONENTS -->
+  <div class="ds-section">
+    <div class="ds-section-label">Buttons</div>
+    <div style="display:flex; flex-wrap:wrap; gap:var(--space-3); align-items:center;">
+      <button class="btn btn-primary">Get started</button>
+      <button class="btn btn-accent">Track sunset</button>
+      <button class="btn btn-warm">Scarlet horizon</button>
+      <button class="btn btn-ghost">Cancel</button>
+      <button class="btn btn-primary btn-sm">Small</button>
+    </div>
+  </div>
+
+  <div class="ds-section">
+    <div class="ds-section-label">Tags & dots</div>
+    <div style="display:flex; flex-wrap:wrap; gap:var(--space-2); align-items:center; margin-bottom:var(--space-4);">
+      <span class="tag tag-default">Clear</span>
+      <span class="tag tag-warm">Warm</span>
+      <span class="tag tag-scarlet">Scarlet</span>
+      <span class="tag tag-lavender">Calm</span>
+      <span class="tag tag-sky">Humid</span>
+      <span class="tag tag-peach">Peach haze</span>
+    </div>
+    <div class="shades-row">
+      <div class="dot dot-scarlet"></div>
+      <div class="dot dot-orange"></div>
+      <div class="dot dot-lavender"></div>
+      <div class="dot dot-sky"></div>
+      <span class="text-caption text-secondary" style="margin-left:var(--space-2);">Shades of today</span>
+    </div>
+  </div>
+
+  <div class="ds-section">
+    <div class="ds-section-label">Stat cards</div>
+    <div class="grid-2">
+      <div class="stat-card">
+        <div class="stat-label">Time to destination</div>
+        <div class="stat-value">13 <span class="stat-unit">min</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:60%;"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Distance left</div>
+        <div class="stat-value">0.3 <span class="stat-unit">mi</span></div>
+        <div class="progress-track"><div class="progress-fill--cool" style="width:72%; height:100%; border-radius:999px;"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ds-section">
+    <div class="ds-section-label">Data rows — from reference</div>
+    <div class="card">
+      <div class="section-head">
+        <span class="label">Today's sunset</span>
+        <span class="date">5/9/2024</span>
+      </div>
+      <div class="data-row">
+        <div class="col">
+          <span class="label">Sunset conditions</span>
+          <span class="value">Subdued</span>
+        </div>
+        <div class="indicator-bar"><div class="fill" style="height:55%;"></div></div>
+      </div>
+      <div class="data-row">
+        <div class="col">
+          <span class="label">Temperature</span>
+          <span class="value">68°</span>
+        </div>
+        <div class="indicator-bar"><div class="fill" style="height:68%;"></div></div>
+      </div>
+      <div class="data-row">
+        <div class="col">
+          <span class="label">Cloud height</span>
+          <span class="value">Mid</span>
+        </div>
+        <div class="indicator-bar"><div class="fill" style="height:50%;"></div></div>
+      </div>
+      <div class="data-row">
+        <div class="col">
+          <span class="label">Humidity</span>
+          <span class="value">36%</span>
+        </div>
+        <div class="indicator-bar indicator-bar--cool"><div class="fill" style="height:36%;"></div></div>
+      </div>
+      <div style="margin-top:var(--space-4);">
+        <div class="text-label text-secondary" style="margin-bottom:var(--space-3);">% Full visibility</div>
+        <div class="progress-bar-lg">
+          <div class="fill" style="width:68%;"><span>68%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ds-section">
+    <div class="ds-section-label">Input</div>
+    <div style="max-width:320px;" class="stack stack-4">
+      <div class="input-group">
+        <label class="input-label">Your name</label>
+        <input class="input" type="text" placeholder="e.g. Nia Patel">
+      </div>
+      <div class="input-group">
+        <label class="input-label">How are you feeling?</label>
+        <input class="input" type="text" placeholder="Describe your mood…">
+      </div>
+    </div>
+  </div>
+
+  <div class="ds-section">
+    <div class="ds-section-label">Sky gradient card</div>
+    <div class="card-sky" style="height:160px; width:100%; max-width:390px;"></div>
+  </div>
+
+  <!-- SPACING & RADIUS -->
+  <div class="ds-section">
+    <div class="ds-section-label">Spacing scale</div>
+    <div class="stack stack-2">
+      <div style="display:flex;align-items:center;gap:var(--space-4);">
+        <div style="width:4px;height:16px;background:var(--color-orange);border-radius:2px;"></div><span class="text-caption text-secondary">4px — micro</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:var(--space-4);">
+        <div style="width:8px;height:16px;background:var(--color-orange);border-radius:2px;"></div><span class="text-caption text-secondary">8px — tight</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:var(--space-4);">
+        <div style="width:16px;height:16px;background:var(--color-orange);border-radius:2px;"></div><span class="text-caption text-secondary">16px — base</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:var(--space-4);">
+        <div style="width:24px;height:16px;background:var(--color-orange);border-radius:2px;"></div><span class="text-caption text-secondary">24px — loose</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:var(--space-4);">
+        <div style="width:48px;height:16px;background:var(--color-orange);border-radius:2px;"></div><span class="text-caption text-secondary">48px — section</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
